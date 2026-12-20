@@ -33,8 +33,9 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "test": "vitest run",
+    "test:sdks": "EXPO_SDK=52 vitest run && EXPO_SDK=58 vitest run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run test:sdks && npm run build"
   },
   "peerDependencies": {
     "expo": ">=52.0.0"
@@ -42,7 +43,9 @@
   "devDependencies": {
     "@expo/config-plugins": "~57.0.10",
     "@expo/config-types": "~57.0.2",
-    "@types/node": "^20.19.43",
+    "@types/node": "^22.20.8",
+    "config-plugins-sdk52": "npm:@expo/config-plugins@~9.0.17",
+    "config-plugins-sdk58": "npm:@expo/config-plugins@~58.0.14",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }
