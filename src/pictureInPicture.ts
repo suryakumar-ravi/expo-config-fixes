@@ -24,6 +24,7 @@ function withPictureInPicture(config: ExpoConfig, options?: withPictureInPicture
 }
 
 namespace withPictureInPicture {
+  /** Options of the picture-in-picture plugin. */
   export interface Options {
     /**
      * Configuration changes the activity handles itself, added to any it

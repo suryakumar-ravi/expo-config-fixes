@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import withMlkitDependencies from './mlkitDependencies.js';
 import { config, manifest, runMod, xml } from './testkit/index.js';
 
-const { applyMlkitDependencies, checkModels, META_DATA_NAME } = withMlkitDependencies;
+import { checkModels } from './checks.js';
+
+const { applyMlkitDependencies, META_DATA_NAME } = withMlkitDependencies;
 
 function metaData(m: Awaited<ReturnType<typeof manifest>>) {
   return m.manifest.application![0]['meta-data']!.map((e) => e.$ as Record<string, string>);

@@ -1,5 +1,6 @@
 import { AndroidConfig, withAndroidManifest } from 'expo/config-plugins';
 import type { ExpoConfig } from 'expo/config';
+import { checkPermissions, envMatches } from './checks.js';
 
 type AndroidManifest = AndroidConfig.Manifest.AndroidManifest;
 
@@ -14,8 +15,8 @@ type AndroidManifest = AndroidConfig.Manifest.AndroidManifest;
  * app store forbids while keeping it in other builds.
  */
 function withoutPermissions(config: ExpoConfig, options: withoutPermissions.Options): ExpoConfig {
-  const permissions = withoutPermissions.checkPermissions(options?.permissions);
-  if (options.when && !withoutPermissions.envMatches(options.when, process.env)) return config;
+  const permissions = checkPermissions(options?.permissions);
+  if (options.when && !envMatches(options.when, process.env)) return config;
   return withAndroidManifest(config, (c) => {
     c.modResults = withoutPermissions.removePermissions(c.modResults, permissions);
     return c;
@@ -23,6 +24,7 @@ function withoutPermissions(config: ExpoConfig, options: withoutPermissions.Opti
 }
 
 namespace withoutPermissions {
+  /** Condition for `when`: an environment variable and the values that turn the plugin on. */
   export interface When {
     /** The environment variable to read. */
     env: string;
@@ -33,6 +35,7 @@ namespace withoutPermissions {
     equals?: string | string[];
   }
 
+  /** Options of the without-permissions plugin. */
   export interface Options {
     /**
      * Permissions to remove. A name without a dot is an Android permission:
@@ -44,35 +47,6 @@ namespace withoutPermissions {
   }
 
   const TOOLS = 'http://schemas.android.com/tools';
-
-  /** Gives a permission its full name: `CAMERA` becomes `android.permission.CAMERA`. */
-  export function fullName(permission: string): string {
-    return permission.includes('.') ? permission : `android.permission.${permission}`;
-  }
-
-  /** Checks permission names and returns their full names without repeats. */
-  export function checkPermissions(permissions: unknown): string[] {
-    if (!Array.isArray(permissions) || permissions.length === 0) {
-      throw new Error('withoutPermissions: give at least one permission in `permissions`');
-    }
-    for (const p of permissions) {
-      if (typeof p !== 'string' || !/^[A-Za-z_][\w.]*$/.test(p)) {
-        throw new Error(`withoutPermissions: ${JSON.stringify(p)} is not a permission name`);
-      }
-    }
-    return [...new Set((permissions as string[]).map(fullName))];
-  }
-
-  /** Whether the environment matches `when`. */
-  export function envMatches(when: When, env: Record<string, string | undefined>): boolean {
-    if (!when || typeof when.env !== 'string' || !when.env) {
-      throw new Error('withoutPermissions: `when.env` must name an environment variable');
-    }
-    const value = env[when.env];
-    if (when.equals === undefined) return value !== undefined && value !== '';
-    const allowed = Array.isArray(when.equals) ? when.equals : [when.equals];
-    return value !== undefined && allowed.includes(value);
-  }
 
   /**
    * Replaces any `<uses-permission>` entries for the given permissions in a

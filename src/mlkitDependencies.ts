@@ -1,5 +1,6 @@
 import { AndroidConfig, withAndroidManifest } from 'expo/config-plugins';
 import type { ExpoConfig } from 'expo/config';
+import { checkModels } from './checks.js';
 
 type AndroidManifest = AndroidConfig.Manifest.AndroidManifest;
 
@@ -14,7 +15,7 @@ type AndroidManifest = AndroidConfig.Manifest.AndroidManifest;
  * libraries' values, so list every model the app and its libraries need.
  */
 function withMlkitDependencies(config: ExpoConfig, options: withMlkitDependencies.Options): ExpoConfig {
-  const models = withMlkitDependencies.checkModels(options?.models);
+  const models = checkModels(options?.models);
   return withAndroidManifest(config, (c) => {
     c.modResults = withMlkitDependencies.applyMlkitDependencies(c.modResults, models);
     return c;
@@ -22,6 +23,7 @@ function withMlkitDependencies(config: ExpoConfig, options: withMlkitDependencie
 }
 
 namespace withMlkitDependencies {
+  /** Options of the mlkit-dependencies plugin. */
   export interface Options {
     /** The ML Kit model names, such as `barcode_ui` or `ocr`. At least one. */
     models: string[];
@@ -31,19 +33,6 @@ namespace withMlkitDependencies {
   export const META_DATA_NAME = 'com.google.mlkit.vision.DEPENDENCIES';
 
   const TOOLS = 'http://schemas.android.com/tools';
-
-  /** Checks model names and returns them without repeats. */
-  export function checkModels(models: unknown): string[] {
-    if (!Array.isArray(models) || models.length === 0) {
-      throw new Error('withMlkitDependencies: give at least one model in `models`');
-    }
-    for (const m of models) {
-      if (typeof m !== 'string' || !/^[A-Za-z0-9_]+$/.test(m)) {
-        throw new Error(`withMlkitDependencies: ${JSON.stringify(m)} is not a model name`);
-      }
-    }
-    return [...new Set(models as string[])];
-  }
 
   /**
    * Puts one `<meta-data>` entry with the given models in the application of

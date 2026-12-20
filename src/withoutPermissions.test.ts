@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import withoutPermissions from './withoutPermissions.js';
 import { config, manifest, runMod, xml } from './testkit/index.js';
 
-const { checkPermissions, envMatches, fullName, removePermissions } = withoutPermissions;
+import { checkPermissions, envMatches, fullName } from './checks.js';
+
+const { removePermissions } = withoutPermissions;
 
 function permissions(m: Awaited<ReturnType<typeof manifest>>) {
   return (m.manifest['uses-permission'] ?? []).map((p) => p.$ as Record<string, string>);

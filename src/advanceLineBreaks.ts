@@ -23,6 +23,7 @@ function withAdvanceLineBreaks(config: ExpoConfig, options?: withAdvanceLineBrea
 }
 
 namespace withAdvanceLineBreaks {
+  /** Options of the advance-line-breaks plugin. */
   export interface Options {
     /** Name of the TextView style the plugin adds. Default: `TextViewAdvanceLineBreaks`. */
     styleName?: string;
