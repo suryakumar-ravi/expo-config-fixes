@@ -1,0 +1,49 @@
+{
+  "name": "expo-config-fixes",
+  "version": "0.1.0",
+  "description": "Small Expo config plugins for Android: line breaks on advances, picture-in-picture, ML Kit model meta-data and removing permissions per build.",
+  "keywords": [
+    "expo",
+    "expo-config-plugin",
+    "config-plugin",
+    "react-native",
+    "android",
+    "picture-in-picture",
+    "permissions",
+    "mlkit"
+  ],
+  "license": "MIT",
+  "author": "Surya",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "advance-line-breaks",
+    "picture-in-picture",
+    "mlkit-dependencies",
+    "without-permissions",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "expo": ">=52.0.0"
+  },
+  "devDependencies": {
+    "@expo/config-plugins": "~57.0.10",
+    "@expo/config-types": "~57.0.2",
+    "@types/node": "^20.19.43",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
