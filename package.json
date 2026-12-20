@@ -1,6 +1,6 @@
 {
   "name": "expo-config-fixes",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Expo config plugins that fix common Android build and runtime problems: Android 15 cutting off the last word of <Text> (useBoundsForWidth), the ML Kit 'Manifest merger failed' meta-data conflict, picture-in-picture that restarts the activity, and removing a permission (e.g. REQUEST_INSTALL_PACKAGES) only in some builds.",
   "keywords": [
     "expo",
