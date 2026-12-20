@@ -1,5 +1,9 @@
 # expo-config-fixes
 
+[![npm](https://img.shields.io/npm/v/expo-config-fixes.svg)](https://www.npmjs.com/package/expo-config-fixes) [![CI](https://github.com/suryakumar-ravi/expo-config-fixes/actions/workflows/ci.yml/badge.svg)](https://github.com/suryakumar-ravi/expo-config-fixes/actions/workflows/ci.yml)
+
+On npm: **[expo-config-fixes](https://www.npmjs.com/package/expo-config-fixes)**
+
 Four small [Expo config plugins](https://docs.expo.dev/config-plugins/introduction/) that fix Android problems apps hit in builds made with `npx expo prebuild` or EAS Build. Each plugin is its own entry point, so you add only the ones you need. No native code, no dependencies beyond `expo`.
 
 ## Use this when
