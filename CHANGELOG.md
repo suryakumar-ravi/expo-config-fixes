@@ -11,6 +11,7 @@ The API is now stable: from here on, breaking changes only come with a new major
 
 ### Breaking changes from 0.1
 
+- Needs Node 20 or later (Node 18 is past its end of life). Tested on Node 20, 22 and 24.
 - `withMlkitDependencies.checkModels`, `withoutPermissions.checkPermissions`, `withoutPermissions.envMatches` and `withoutPermissions.fullName` are no longer exported. They only checked options; pass the options to the plugin or to its `apply…`/`removePermissions` function, which check them the same way. App configs need no change.
 
 ## 0.1.0 (2026-12-20)
