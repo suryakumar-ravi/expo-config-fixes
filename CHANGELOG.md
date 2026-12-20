@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0 (unreleased)
+
+The API is now stable: from here on, breaking changes only come with a new major version.
+
+- Tested on the config plugin helpers of Expo SDK 52, 57 and 58 (`npm run test:sdks`), and checked against `npx expo prebuild` output on SDK 57.
+- Every options type is documented. The plugins are idempotent and need no run-once guard.
+- The README starts from the problems each plugin solves, with the error text and symptoms to search for.
+- `package.json` links to the repository and issue tracker.
+
+### Breaking changes from 0.1
+
+- `withMlkitDependencies.checkModels`, `withoutPermissions.checkPermissions`, `withoutPermissions.envMatches` and `withoutPermissions.fullName` are no longer exported. They only checked options; pass the options to the plugin or to its `apply…`/`removePermissions` function, which check them the same way. App configs need no change.
+
 ## 0.1.0 (2026-12-20)
 
 First release.
