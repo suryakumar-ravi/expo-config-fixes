@@ -1,19 +1,38 @@
 {
   "name": "expo-config-fixes",
   "version": "0.1.0",
-  "description": "Small Expo config plugins for Android: line breaks on advances, picture-in-picture, ML Kit model meta-data and removing permissions per build.",
+  "description": "Expo config plugins that fix common Android build and runtime problems: Android 15 cutting off the last word of <Text> (useBoundsForWidth), the ML Kit 'Manifest merger failed' meta-data conflict, picture-in-picture that restarts the activity, and removing a permission (e.g. REQUEST_INSTALL_PACKAGES) only in some builds.",
   "keywords": [
     "expo",
     "expo-config-plugin",
     "config-plugin",
+    "expo-prebuild",
+    "eas-build",
     "react-native",
     "android",
+    "android-15",
+    "text-cut-off",
+    "useBoundsForWidth",
     "picture-in-picture",
+    "pip",
+    "mlkit",
+    "manifest-merger",
+    "tools-replace",
     "permissions",
-    "mlkit"
+    "remove-permission",
+    "request-install-packages",
+    "google-play"
   ],
   "license": "MIT",
   "author": "Surya",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suryakumar-ravi/expo-config-fixes.git"
+  },
+  "homepage": "https://github.com/suryakumar-ravi/expo-config-fixes#readme",
+  "bugs": {
+    "url": "https://github.com/suryakumar-ravi/expo-config-fixes/issues"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
